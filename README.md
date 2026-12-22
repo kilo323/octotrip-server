@@ -18,6 +18,26 @@ localhost by default. Check its health with:
 docker compose ps
 ```
 
+## Published Docker image
+
+Every push to `main` builds the image (including the Dockerfile's unit tests)
+and publishes it to GitHub Container Registry as:
+
+```text
+ghcr.io/kilo323/octotrip-server:latest
+ghcr.io/kilo323/octotrip-server:<commit-sha>
+```
+
+Run the published image with:
+
+```sh
+docker run --rm -p 127.0.0.1:8000:8000 ghcr.io/kilo323/octotrip-server:latest
+```
+
+If the package is private, authenticate to GitHub Container Registry before
+pulling it. To allow anonymous pulls, make the package public in the repository's
+**Packages** settings.
+
 The service exposes two tools:
 
 - `search_flights` — forwards flight-search arguments to
